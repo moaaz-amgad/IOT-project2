@@ -1,14 +1,14 @@
-// تعريف البنانات (Pins)
+// (Pins)
 const int TRIG_PIN = 6;
 const int ECHO_PIN = 7;
 const int Buzzer_PIN = 11;
 
-// تعريف بنانات الـ LEDs الجديدة
+// LEDs
 const int LED_RED_PIN = 3;       // خطر (أقل من 5 سم)
 const int LED_YELLOW_PIN = 4;    // تحذير (5-15 سم)
 const int LED_GREEN_PIN = 5;     // آمن (أكبر من 15 سم)
 
-// عتبات المسافة
+// المسافة
 const int DANGER_THRESHOLD = 5;  // أحمر
 const int WARNING_THRESHOLD = 15; // أصفر
 const int MAX_ALERT_DISTANCE = 30; // أقصى مسافة لقياس تردد البازر
@@ -21,7 +21,7 @@ void setup() {
   pinMode(ECHO_PIN, INPUT);
   pinMode(Buzzer_PIN, OUTPUT);
   
-  // تعريف بنانات LEDs كمخرجات
+  // LEDs كمخرجات
   pinMode(LED_RED_PIN, OUTPUT);
   pinMode(LED_YELLOW_PIN, OUTPUT);
   pinMode(LED_GREEN_PIN, OUTPUT);
@@ -34,7 +34,7 @@ void setup() {
 
 void loop() {
 
-  // 1. قياس المسافة (نفس الكود الأصلي)
+  // قياس المسافة
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
   digitalWrite(TRIG_PIN, HIGH);
@@ -80,7 +80,7 @@ void loop() {
     
   } else {
     // المستوى 4: مسافة بعيدة جداً (إطفاء كل شيء)
-    digitalWrite(LED_GREEN_PIN, HIGH); // يمكن الإبقاء على الأخضر دليلاً على حالة التشغيل
+    digitalWrite(LED_GREEN_PIN, HIGH);
     noTone(Buzzer_PIN);
   }
 
